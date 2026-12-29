@@ -9,17 +9,7 @@ const H = 600;
 const keys = {};         // teclas mantenidas
 const justPressed = {};  // pulsaciones sin consumir
 
-window.addEventListener('keydown', e => {
-  // Evita que las flechas y el espacio desplacen la página
-  if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code))
-    e.preventDefault();
-  if (!keys[e.code]) justPressed[e.code] = true;  // ignora la auto-repetición
-  keys[e.code] = true;
-});
 
-window.addEventListener('keyup', e => {
-  keys[e.code] = false;
-});
 
 function pressed(code) {
   const val = justPressed[code];
